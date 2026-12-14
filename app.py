@@ -204,11 +204,29 @@ request_columns = [
     "as_of",
     "question"
 ]
+# Match request information without creating duplicate columns
 
-df = df.merge(
-    requests[request_columns],
-    on="case_id",
-    how="left"
+request_lookup = requests.drop_duplicates(
+    subset=["case_id"]
+).set_index("case_id")
+
+for column in [
+    "campaign_id",
+    "budget_usd",
+    "objective",
+    "success_event",
+    "as_of",
+    "question"
+]:
+    df[column] = df["case_id"].map(
+        request_lookup[column]
+    )
+
+df["budget_usd"] = pd.to_numeric(
+    df["budget_usd"],
+    errors="coerce"
+).fillna(0)
+
 )
 
 df["budget_usd"] = df["budget_usd"].fillna(0)
