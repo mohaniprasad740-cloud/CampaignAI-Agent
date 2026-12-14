@@ -227,8 +227,6 @@ df["budget_usd"] = pd.to_numeric(
     errors="coerce"
 ).fillna(0)
 
-)
-
 df["budget_usd"] = df["budget_usd"].fillna(0)
 
 df["allocation_records"] = df[
